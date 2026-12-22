@@ -1,1 +1,238 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1457d9">
+<title>Rozana Hub - One Place for Everyday Needs</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#1457d9;--dark:#10264d;--bg:#f4f7fc;--muted:#64748b}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#17243b}
+header{background:linear-gradient(120deg,#0b3d91,#2879ef);color:white;padding:17px 5%;position:sticky;top:0;z-index:5;box-shadow:0 3px 15px #0002}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:25px;font-weight:800}
+.logo span{color:#a9d5ff}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{text-align:center;padding:55px 15px 40px;background:linear-gradient(135deg,#e8f1ff,#fff)}
+.hero h1{font-size:clamp(30px,6vw,48px);color:var(--dark);margin-bottom:12px}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--muted);font-size:16px;margin-bottom:25px}
+.search{max-width:600px;margin:auto;display:flex;background:white;padding:7px;border-radius:12px;box-shadow:0 5px 25px #1232}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;font-size:16px}
+.search button,.btn{border:0;background:var(--blue);color:white;padding:12px 20px;border-radius:9px;cursor:pointer}
+.container{max-width:1200px;margin:35px auto;padding:0 18px}
+.section-title{font-size:25px;margin-bottom:8px;color:var(--dark)}
+.sub{color:var(--muted);margin-bottom:22px;font-size:14px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:38px}
+.quick-card,.category,.tool{background:white;border:1px solid #e6ebf4;border-radius:13px;padding:18px;text-align:center}
+.quick-card{cursor:pointer}
+.quick-card:hover,.category:hover,.tool:hover{transform:translateY(-3px);box-shadow:0 7px 20px #1231}
+.quick-card .emoji{font-size:28px}
+.quick-card h3{font-size:14px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.category{cursor:pointer;text-align:left;transition:.2s}
+.category .emoji{font-size:30px}
+.category h3{font-size:16px;margin:10px 0 6px}
+.category p{font-size:12px;color:var(--muted);line-height:1.5}
+.tools-section{margin-top:42px}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.tool{text-align:left}
+.tool h3{margin:8px 0}
+.tool p{font-size:13px;color:var(--muted);margin-bottom:12px}
+.tool button{width:100%}
+.tool-area{display:none;background:white;padding:22px;border-radius:15px;margin-top:25px;border:1px solid #dce5f2}
+.tool-area.active{display:block}
+.tool-area input{width:100%;padding:12px;border:1px solid #ccd6e5;border-radius:8px;margin:8px 0 12px;font-size:16px}
+.result{padding:12px;background:#eef5ff;border-radius:8px;margin-top:12px;word-break:break-word}
+.close{float:right;background:#e7edf7;color:#263b5e;border:0;padding:7px 12px;border-radius:7px;cursor:pointer}
+footer{margin-top:55px;background:#10264d;color:white;text-align:center;padding:35px 15px}
+footer p{color:#c4d2e8;font-size:13px;margin-top:10px}
+footer a{color:white;margin:0 8px;font-size:13px}
+.empty{display:none;text-align:center;color:var(--muted);padding:25px}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:repeat(2,1fr)}.tools-grid{grid-template-columns:repeat(2,1fr)}nav{gap:9px}.logo{font-size:20px}}
+@media(max-width:430px){.tools-grid{grid-template-columns:1fr}.hero{padding-top:38px}nav a{font-size:12px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav">
+<div class="logo">Rozana <span>Hub</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#tools">Tools</a>
+<a href="#about">About</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="home">
+<h1>One Place for <span>Everyday Needs</span></h1>
+<p>Useful tools, information and services — all in one place.</p>
+<div class="search">
+<input id="searchInput" type="search" placeholder="Search tools and categories..." oninput="searchItems()">
+<button onclick="searchItems()">Search</button>
+</div>
+</section>
+
+<main class="container">
+<h2 class="section-title">Quick Access</h2>
+<p class="sub">Your everyday essentials at your fingertips.</p>
+<div class="quick">
+<div class="quick-card" onclick="openTool('calculator')"><div class="emoji">🧮</div><h3>Calculator</h3></div>
+<div class="quick-card" onclick="openTool('age')"><div class="emoji">🎂</div><h3>Age Calculator</h3></div>
+<div class="quick-card" onclick="openTool('percentage')"><div class="emoji">📊</div><h3>Percentage</h3></div>
+<div class="quick-card" onclick="openTool('word')"><div class="emoji">📝</div><h3>Word Counter</h3></div>
+</div>
+
+<section id="categories">
+<h2 class="section-title">Explore Categories</h2>
+<p class="sub">Discover useful tools for every part of your daily life.</p>
+<div class="grid" id="categoryGrid">
+<div class="category" data-search="weather environment temperature rain air quality"><div class="emoji">🌤️</div><h3>Weather & Environment</h3><p>Weather, forecast, rain and air quality.</p></div>
+<div class="category" data-search="calculators math numbers"><div class="emoji">🧮</div><h3>Calculators</h3><p>Math, percentage, age and finance calculations.</p></div>
+<div class="category" data-search="pdf documents files"><div class="emoji">📄</div><h3>PDF & Documents</h3><p>Manage documents and PDF files.</p></div>
+<div class="category" data-search="image photo picture"><div class="emoji">🖼️</div><h3>Image & Photo</h3><p>Resize, compress and edit images.</p></div>
+<div class="category" data-search="video audio music"><div class="emoji">🎬</div><h3>Video & Audio</h3><p>Useful media tools and utilities.</p></div>
+<div class="category" data-search="finance money currency exchange"><div class="emoji">💰</div><h3>Finance & Money</h3><p>Currency, savings and money tools.</p></div>
+<div class="category" data-search="education learning school"><div class="emoji">🎓</div><h3>Education & Learning</h3><p>Learning, study and education tools.</p></div>
+<div class="category" data-search="health fitness wellness"><div class="emoji">❤️</div><h3>Health & Fitness</h3><p>General wellness and fitness utilities.</p></div>
+<div class="category" data-search="business office work"><div class="emoji">💼</div><h3>Business & Office</h3><p>Productivity and office utilities.</p></div>
+<div class="category" data-search="language translation dictionary"><div class="emoji">🌐</div><h3>Language & Translation</h3><p>Words, language and translation tools.</p></div>
+<div class="category" data-search="date time calendar clock"><div class="emoji">🕒</div><h3>Date & Time</h3><p>Calendar, clocks and date calculations.</p></div>
+<div class="category" data-search="developer coding programming"><div class="emoji">💻</div><h3>Developer Tools</h3><p>Useful tools for developers and coders.</p></div>
+<div class="category" data-search="shopping home household"><div class="emoji">🛍️</div><h3>Shopping & Home</h3><p>Everyday shopping and home utilities.</p></div>
+<div class="category" data-search="travel transport maps"><div class="emoji">✈️</div><h3>Travel & Transport</h3><p>Travel planning and transport information.</p></div>
+<div class="category" data-search="writing creativity text"><div class="emoji">✍️</div><h3>Writing & Creativity</h3><p>Writing, text and creative tools.</p></div>
+<div class="category" data-search="security privacy password"><div class="emoji">🔐</div><h3>Security & Privacy</h3><p>Privacy awareness and security utilities.</p></div>
+<div class="category" data-search="daily life assistant tasks notes"><div class="emoji">📌</div><h3>Daily Life Assistant</h3><p>Notes, tasks and daily organization.</p></div>
+</div>
+</section>
+
+<section class="tools-section" id="tools">
+<h2 class="section-title">Popular Tools</h2>
+<p class="sub">Start using our first useful everyday tools.</p>
+<div class="tools-grid">
+<div class="tool"><div class="emoji">🧮</div><h3>Calculator</h3><p>Perform basic calculations.</p><button class="btn" onclick="openTool('calculator')">Open Tool</button></div>
+<div class="tool"><div class="emoji">🎂</div><h3>Age Calculator</h3><p>Calculate age from date of birth.</p><button class="btn" onclick="openTool('age')">Open Tool</button></div>
+<div class="tool"><div class="emoji">📊</div><h3>Percentage Calculator</h3><p>Calculate percentage of a number.</p><button class="btn" onclick="openTool('percentage')">Open Tool</button></div>
+<div class="tool"><div class="emoji">📝</div><h3>Word Counter</h3><p>Count words and characters.</p><button class="btn" onclick="openTool('word')">Open Tool</button></div>
+<div class="tool"><div class="emoji">🏷️</div><h3>Discount Calculator</h3><p>Calculate sale price and savings.</p><button class="btn" onclick="openTool('discount')">Open Tool</button></div>
+<div class="tool"><div class="emoji">📅</div><h3>Date Difference</h3><p>Find days between two dates.</p><button class="btn" onclick="openTool('date')">Open Tool</button></div>
+</div>
+</section>
+
+<div class="tool-area" id="toolArea">
+<button class="close" onclick="closeTool()">Close ✕</button>
+<h2 id="toolTitle">Tool</h2>
+<div id="toolContent"></div>
+<div class="result" id="toolResult" style="display:none"></div>
+</div>
+
+<div class="empty" id="noResults">No matching tools or categories found.</div>
+</main>
+
+<footer id="about">
+<h2>Rozana Hub</h2>
+<p>One Place for Everyday Needs</p>
+<p>Useful tools and information for everyone, everywhere.</p>
+<p style="margin-top:20px">© 2026 Rozana Hub. All rights reserved.</p>
+<p style="margin-top:12px"><a href="#home">Home</a><a href="#categories">Categories</a><a href="#about">About</a></p>
+</footer>
+
+<script>
+const area=document.getElementById('toolArea');
+const content=document.getElementById('toolContent');
+const result=document.getElementById('toolResult');
+
+function openTool(type){
+area.classList.add('active');
+result.style.display='none';
+result.textContent='';
+let html='',title='';
+const field=(id,placeholder,type='number')=>`<input id="${id}" type="${type}" placeholder="${placeholder}">`;
+if(type==='calculator'){
+title='Calculator';
+html=field('a','First number')+field('b','Second number')+
+'<button class="btn" onclick="calc(\\'+\\')">Add</button> <button class="btn" onclick="calc(\\-\\')">Subtract</button> <button class="btn" onclick="calc(\\*\\')">Multiply</button> <button class="btn" onclick="calc(\\/\\')">Divide</button>';
+}else if(type==='age'){
+title='Age Calculator';
+html='<label>Date of birth</label>'+field('dob','', 'date')+'<button class="btn" onclick="calculateAge()">Calculate Age</button>';
+}else if(type==='percentage'){
+title='Percentage Calculator';
+html=field('p1','Enter number')+field('p2','Enter percentage')+'<button class="btn" onclick="percentage()">Calculate</button>';
+}else if(type==='word'){
+title='Word Counter';
+html='<textarea id="words" rows="6" style="width:100%;padding:12px;border:1px solid #ccd6e5;border-radius:8px" placeholder="Write or paste your text here..." oninput="countWords()"></textarea><div id="wordStats" class="result">Words: 0 | Characters: 0</div>';
+}else if(type==='discount'){
+title='Discount Calculator';
+html=field('price','Original price')+field('discount','Discount percentage')+'<button class="btn" onclick="discount()">Calculate</button>';
+}else if(type==='date'){
+title='Date Difference';
+html='<label>Start date</label>'+field('d1','', 'date')+'<label>End date</label>'+field('d2','', 'date')+'<button class="btn" onclick="dateDiff()">Calculate Days</button>';
+}
+document.getElementById('toolTitle').textContent=title;
+content.innerHTML=html;
+area.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function show(value){
+result.style.display='block';
+result.textContent=value;
+}
+function calc(op){
+let a=Number(document.getElementById('a').value),b=Number(document.getElementById('b').value);
+if(!document.getElementById('a').value||!document.getElementById('b').value)return show('Please enter both numbers.');
+if(op==='/'&&b===0)return show('Cannot divide by zero.');
+let n=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
+show('Result: '+n);
+}
+function calculateAge(){
+let v=document.getElementById('dob').value;
+if(!v)return show('Please select your date of birth.');
+let dob=new Date(v+'T00:00:00'),now=new Date();
+if(dob>now)return show('Date of birth cannot be in the future.');
+let y=now.getFullYear()-dob.getFullYear(),m=now.getMonth()-dob.getMonth(),d=now.getDate()-dob.getDate();
+if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+if(m<0){y--;m+=12}
+show(`Your age: ${y} years, ${m} months, ${d} days`);
+}
+function percentage(){
+let a=Number(document.getElementById('p1').value),b=Number(document.getElementById('p2').value);
+if(!document.getElementById('p1').value||!document.getElementById('p2').value)return show('Enter both values.');
+show(b+'% of '+a+' = '+(a*b/100));
+}
+function countWords(){
+let t=document.getElementById('words').value;
+let words=t.trim()?t.trim().split(/\s+/).length:0;
+document.getElementById('wordStats').textContent='Words: '+words+' | Characters: '+t.length;
+}
+function discount(){
+let p=Number(document.getElementById('price').value),d=Number(document.getElementById('discount').value);
+if(!document.getElementById('price').value||!document.getElementById('discount').value||p<0||d<0||d>100)return show('Enter a valid price and discount from 0 to 100.');
+show('You save: '+(p*d/100).toFixed(2)+' | Final price: '+(p-p*d/100).toFixed(2));
+}
+function dateDiff(){
+let a=document.getElementById('d1').value,b=document.getElementById('d2').value;
+if(!a||!b)return show('Please select both dates.');
+let days=Math.abs(new Date(a+'T00:00:00')-new Date(b+'T00:00:00'))/86400000;
+show('Difference: '+days+' days');
+}
+function closeTool(){area.classList.remove('active')}
+function searchItems(){
+let q=document.getElementById('searchInput').value.toLowerCase().trim(),found=0;
+document.querySelectorAll('.category,.tool').forEach(el=>{
+let match=el.innerText.toLowerCase().includes(q)||(el.dataset.search||'').includes(q);
+el.style.display=match?'':'none';
+if(match)found++;
+});
+document.getElementById('noResults').style.display=found?'none':'block';
+}
+</script>
+</body>
+</html>
